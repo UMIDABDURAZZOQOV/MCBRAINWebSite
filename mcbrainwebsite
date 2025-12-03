@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCBrain</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <header>
+        <div class="head-left">
+            <img src="logo.png" alt="Logo">
+            <h1>MCBRAIN</h1>
+        </div>
+
+        <ul>
+            <li><a href="#">FEATURES</a></li>
+            <li><a href="#">PRICING</a></li>
+            <li><a href="#">HOW TO USE</a></li>
+            <li><a href="#">ROADMAP</a></li>
+        </ul>
+
+        <div class="head-right">
+            <a href="#" id="openRegister">NEW ACCOUNT</a>
+            <div class="button-box">
+                <button id="openLogin">SIGN IN</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <img class="hero-blur-image" src="hero-blur.png" alt="">
+        <img class="hero-icons-image parallax" data-speed="4" src="hero-icons.png" alt="">
+        <img class="hero-rings-image" src="hero-rings.png" alt="">
+
+        <h1>Discover the Endless Possibilities of AI Conversation with MCBRAIN</h1>
+        <h3>Unleash the ultimate OpenAI-powered chat app</h3>
+
+        <button>Get Started</button>
+
+        <div class="hero-image-box">
+            <div class="robot-box">
+                <div class="robot-header"></div>
+                <img src="robot.png" alt="robot">
+            </div>
+            <div class="element1">
+                <img src="a349ecfe9ee669325b7574b45db4d6d8.png" alt="">
+            </div>
+            <div class="element2">
+                <img src="element2.png" alt="">
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal" id="loginModal">
+    <div class="modal-content">
+        <h2>Sign In</h2>
+        <input type="text" placeholder="User Name">
+        <input type="password" placeholder="Password">
+        <button class="submit-btn">Sign In</button>
+        <p id="switchToRegister">Create Account</p>
+    </div>
+</div>
+
+<!-- REGISTER MODAL -->
+<div class="modal" id="registerModal">
+    <div class="modal-content">
+        <h2>Create Account</h2>
+        <input type="text" placeholder="User Name">
+        <input type="email" placeholder="Email">
+        <input type="password" placeholder="Password">
+        <button class="submit-btn">Register</button>
+        <p id="switchToLogin">Already have account?</p>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+
+
+
+
+// PARALLAX EFFECT
+document.addEventListener("mousemove", (event) => {
+    const x = event.clientX / window.innerWidth - 0.5;
+    const y = event.clientY / window.innerHeight - 0.5;
+
+    document.querySelectorAll(".parallax").forEach((el) => {
+        const speed = el.getAttribute("data-speed");
+        el.style.transform = `translate(${x * speed * 20}px, ${y * speed * 20}px)`;
+    });
+});
+
+// MODALS
+let loginModal = document.getElementById("loginModal");
+let registerModal = document.getElementById("registerModal");
+
+document.getElementById("openLogin").onclick = () => {
+    loginModal.style.display = "flex";
+};
+
+document.getElementById("openRegister").onclick = () => {
+    registerModal.style.display = "flex";
+};
+
+// Modal switch
+document.getElementById("switchToRegister").onclick = () => {
+    loginModal.style.display = "none";
+    registerModal.style.display = "flex";
+};
+
+document.getElementById("switchToLogin").onclick = () => {
+    registerModal.style.display = "none";
+    loginModal.style.display = "flex";
+};
+
+// Close modal on background click
+window.onclick = (e) => {
+    if (e.target === loginModal) loginModal.style.display = "none";
+    if (e.target === registerModal) registerModal.style.display = "none";
+};
+
+
+/* BASIC RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: monospace;
+    background-color: black;
+    color: lightgray;
+}
+
+/* CONTAINER */
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+/* HEADER */
+header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 30px;
+    border-bottom: 0.5px solid rgba(110, 101, 114, 0.5);
+    z-index: 999;
+}
+
+.head-left {
+    display: flex;
+    align-items: center;
+}
+
+.head-left img {
+    height: 45px;
+    margin-right: 15px;
+}
+
+header ul {
+    display: flex;
+    gap: 30px;
+}
+
+header ul li {
+    list-style: none;
+}
+
+header ul li a {
+    text-decoration: none;
+    color: gray;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+header ul li a:hover {
+    color: white;
+}
+
+.head-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.head-right a {
+    color: gray;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.head-right a:hover {
+    color: white;
+}
+
+/* BUTTON */
+.button-box {
+    position: relative;
+    width: 100px;
+    height: 45px;
+    background: linear-gradient(90deg,#00aaa7,#7f42a7,#6600c5,#2a46ff);
+    background-size: 200%;
+    border-radius: 10px;
+    animation: move 2.5s linear infinite;
+}
+
+.button-box button {
+    width: 100%;
+    height: 100%;
+    border: none;
+    cursor: pointer;
+    background: #0e0e14;
+    color: cyan;
+    border-radius: 10px;
+}
+
+@keyframes move {
+    to { background-position: 200%; }
+}
+
+/* HERO SECTION */
+.hero {
+    position: relative;
+     width: 90%; 
+     height: 150vh; 
+     display: flex; 
+     justify-content: 
+     center; align-items: center;
+}
+
+.hero-blur-image,
+.hero-icons-image {
+    position: absolute;
+    width: 100%;
+}
+
+.hero-rings-image {
+    position: absolute; height: 90%; top: 90px; opacity: 0.4;
+}
+
+.hero h1 {
+position: absolute; top: 10%; font-size: 50px; text-align: center; color: white;
+}
+
+.hero h3 {
+   position: absolute; top: 22%; font-size: 20px; color: gray; text-align: center;
+}
+
+.hero button {
+    position: absolute;
+    top: 30%;
+    width: 140px;
+    height: 50px;
+    border: none;
+    background: white;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+
+
+
+.hero button:hover {
+    opacity: 0.7;
+    color: #7e00d2;
+}
+
+/* HERO IMAGE BOX */
+.hero-image-box {
+    margin-top: 250px;
+    width: 1000px;
+    height: 550px;
+    position: relative;
+    border-radius: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: linear-gradient(to right,#00aaa7,#7f42a7,#6600c5,#1f2b9c,#2a46ff,#00aaa7);
+    background-size: 200%;
+    animation: move 2.5s linear infinite;
+}
+
+.robot-box {
+    width: 98%;
+    height: 98%;
+    position: relative;
+    border-radius: 50px;
+    overflow: hidden;
+}
+
+.robot-header {
+    width: 100%;
+    height: 30px;
+    background-color: rgba(20, 20, 25, 0.5);
+}
+
+.robot-box img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ELEMENTS */
+.element1,
+.element2 {
+    position: absolute;
+    width: 25%;
+}
+
+.element1 {
+    top: 25%;
+    right: -15%;
+}
+
+.element2 {
+    top: 45%;
+    left: -15%;
+}
+
+.element1 img,
+.element2 img {
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(100, 100, 100, 0.4);
+}
+
+/* PARALLAX */
+.parallax {
+    transition: transform 1s linear;
+}
+
+/* MODALS */
+.modal {
+    position: fixed;
+    top:0;
+    left:0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.modal-content {
+    width: 350px;
+    padding: 30px;
+    background: #111;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    animation: fadeIn 0.4s ease;
+}
+
+.modal-content input {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #222;
+    color: white;
+}
+
+.modal-content input:focus {
+    border: 1px solid #7f42a7;
+    outline: none;
+}
+
+.submit-btn {
+    padding: 12px;
+    background: linear-gradient(90deg,#00aaa7,#7f42a7,#6600c5,#2a46ff);
+    background-size: 200%;
+    animation: move 2.5s linear infinite;
+    border: none;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.modal-content p {
+    text-align: center;
+    color: #7f42a7;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+}
